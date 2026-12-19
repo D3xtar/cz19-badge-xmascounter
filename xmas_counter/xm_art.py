@@ -254,7 +254,14 @@ PARTY = (
 )
 
 
+EXTRA = None          # set by __init__ to xm_ny.screens around New Year
+
+
 def screens():
+    if EXTRA:
+        s = EXTRA()
+        if s:
+            return s
     return PARTY if state["xmas"] else COUNTDOWN
 
 

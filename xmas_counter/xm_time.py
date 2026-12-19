@@ -82,7 +82,8 @@ def local_now():
     return u + off
 
 
-state = {"secs": None, "days": None, "wd": 0, "xmas": False, "err": "SYNC"}
+state = {"secs": None, "days": None, "wd": 0, "xmas": False, "err": "SYNC",
+         "ny": False, "nyparty": False, "ny_secs": 0, "ny_days": 0, "year": 0, "sod": 0}
 
 
 def update():
@@ -100,6 +101,14 @@ def update():
     state["secs"] = state["days"] * 86400 - sod
     state["wd"] = (ld + 3) % 7
     state["xmas"] = (m == 12 and d in (25, 26))
+    # New Year: countdown from 27 to 31 Dec, party on 1 Jan
+    nd = days_from_civil(y + 1, 1, 1) - ld
+    state["ny"] = (m == 12 and d >= 27)
+    state["nyparty"] = (m == 1 and d == 1)
+    state["ny_days"] = nd
+    state["ny_secs"] = nd * 86400 - sod
+    state["year"] = y + 1 if m == 12 else y
+    state["sod"] = sod
 
 
 def _reanchor():

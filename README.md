@@ -11,7 +11,19 @@ The CZ19 badge is not dead!
 4. Sleigh with Rudolph + "X HOURS TO GO"
 5. Advent candles (one more lights up every Advent Sunday) + days
 
-On 25 and 26 December it switches to party mode. From the 27th it counts down to next Christmas.
+On 25 and 26 December it switches to party mode.
+
+### New Year mode (27 December - 1 January)
+1. Fireworks + days to New Year
+2. Countdown clock to midnight (hours:minutes:seconds)
+3. "X HOURS TO 2027" scrolling over fireworks
+4. Full-screen fireworks show
+
+In the last minute a big seconds countdown takes over, with more and more fireworks.
+At midnight the screen flashes, and all of 1 January shows "HAPPY NEW YEAR" and the new year.
+From 2 January it counts down to next Christmas again.
+
+The New Year screens live in `xm_ny.py`, which is only imported from 27 December to 1 January to save memory.
 
 ## Buttons
 - **A**: next screen
@@ -19,7 +31,7 @@ On 25 and 26 December it switches to party mode. From the 27th it counts down to
 - **B**: back to the launcher
 
 ## Install
-Copy the `xmas_counter` folder to `/lib/xmas_counter/` on the badge, for example with
+Copy the `xmas_counter` folder (all five files) to `/lib/xmas_counter/` on the badge, for example with
 [WebSerial](https://webserial.curious.supplies) (Chrome/Edge), or install it from the
 [Hatchery](https://hatchery.badge.team) (category "CampZone 2019").
 
@@ -27,7 +39,7 @@ The badge needs WiFi: the time comes from a small built-in NTP client (`pool.ntp
 
 ## Settings
 - Time zone and NTP: top of `xm_time.py` (default CET with EU daylight saving)
-- Scroll speed: `SCROLL_MS` in `xm_art.py`
+- Scroll speed: `SCROLL_MS` in `xm_art.py` and `xm_ny.py`
 - Frame rate: `FRAME_MS` in `__init__.py`
 
 ## Notes for badge developers

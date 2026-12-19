@@ -26,8 +26,10 @@
 #   3. Snowman + "X SLEEPS TO GO"
 #   4. Sleigh with Rudolph + "X HOURS TO GO"
 #   5. Advent candles (one more lights up every Advent Sunday) + days
-# On 25 and 26 December it switches to party mode; from the 27th it counts
-# down to next Christmas. Time comes from a small built-in NTP client; local
+# On 25 and 26 December it switches to party mode. From 27 to 31 December it
+# counts down to New Year with fireworks (xm_ny.py), with a big seconds
+# countdown in the last minute and "HAPPY NEW YEAR" on 1 January. From
+# 2 January it counts down to next Christmas again. Time comes from a small built-in NTP client; local
 # time is CET with automatic EU daylight saving.
 #
 # Buttons: A = next screen, UP/DOWN = brightness, B = back to launcher.
@@ -75,6 +77,19 @@ def _btn(name):
     return cb
 
 
+def _load_ny(A, T):
+    # New Year screens are only imported from 27 Dec to 1 Jan (saves memory)
+    s = T.state
+    if A.EXTRA is None and (s["ny"] or s["nyparty"]):
+        gc.collect()
+        try:
+            A.EXTRA = _imp("xm_ny").screens
+            print("xmas: new year mode, free", gc.mem_free())
+        except Exception as e:
+            print("xmas: xm_ny", e)
+        gc.collect()
+
+
 def _push(fb):
     try:
         rgb.frame(fb)
@@ -118,13 +133,22 @@ def main():
     _push(fb)
     sync_time()
     last_sync = _ticks()
+    T.update()
+    _load_ny(A, T)
     gc.collect()
 
     fb, old, out = [0] * N, [0] * N, [0] * N
     idx = 0
     start = _ticks()
+    cur = None
     while not _flags["exit"]:
         t0 = _ticks()
+        T.update()
+        sc = screens()
+        if sc is not cur:             # mode changed (e.g. midnight): start over
+            cur = sc
+            idx = 0
+            start = t0
         el = _tdiff(t0, start)
         if el >= duration(idx) or _flags["next"]:
             _flags["next"] = False
@@ -133,6 +157,7 @@ def main():
             if _tdiff(t0, last_sync) > wait:
                 sync_time()
                 last_sync = _ticks()
+            _load_ny(A, T)
             gc.collect()
             for k in range(1, A.H + 1):
                 render(old, idx, el + k * FRAME_MS)

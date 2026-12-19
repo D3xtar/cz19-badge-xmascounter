@@ -4,9 +4,10 @@ A Christmas countdown app for the CampZone 2019 badge (the 32x8 RGB LED matrix "
 
 The CZ19 badge is not dead!
 
-### Christmas mode (2 Januari - 26 December)
-
 ## Screens
+
+
+### Christmas mode (2 Januari - 26 December)
 1. Christmas tree + days to go (candy cane digits)
 2. Christmas lights + hours:minutes:seconds
 3. Snowman + "X SLEEPS TO GO"
